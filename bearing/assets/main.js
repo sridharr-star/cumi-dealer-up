@@ -34,21 +34,6 @@ document.querySelectorAll('[data-scroll]').forEach(function(b){
   show(0); setInterval(function(){show(i+1)},10000);
 })();
 
-// Product tabs (products.html#face etc.)
-(function(){
-  var ps=document.querySelectorAll('.product'); if(!ps.length) return;
-  function open(id){
-    var found=false;
-    ps.forEach(function(p){var on=p.id==='p-'+id; p.classList.toggle('on',on); if(on) found=true;});
-    if(!found){ps[0].classList.add('on'); id=ps[0].id.slice(2);}
-    document.querySelectorAll('.tabs-bar .chip').forEach(function(c){c.classList.toggle('on',c.getAttribute('href')==='#'+id)});
-    var title=document.querySelector('#p-'+id+' h1'); if(title) document.title=title.textContent+' | CUMI';
-    window.scrollTo(0,0);
-  }
-  window.addEventListener('hashchange',function(){open(location.hash.slice(1))});
-  open(location.hash.slice(1));
-})();
-
 // Case study box swipe (when a product has more than one)
 document.querySelectorAll('[data-cs-group]').forEach(function(g){
   var boxes=g.querySelectorAll('.cs-box'), i=0, nav=g.querySelector('.cs-nav');

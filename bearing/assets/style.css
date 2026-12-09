@@ -16,7 +16,7 @@ h3{font-size:18px}
 .small{font-size:13px}
 .cr{display:inline-block;background:var(--cr);border:1px dashed var(--cr-b);color:#7a5a00;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px}
 .cr-block{background:var(--cr);border:1px dashed var(--cr-b);color:#7a5a00;font-weight:700;padding:14px;border-radius:6px;font-size:14px}
-.ph{background:repeating-linear-gradient(135deg,#e6ebf1 0 14px,#dfe5ec 14px 28px);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);font-size:12px;font-weight:600;padding:10px;min-height:150px}
+.ph{flex-direction:column;background:repeating-linear-gradient(135deg,#e6ebf1 0 14px,#dfe5ec 14px 28px);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);font-size:12px;font-weight:600;padding:10px;min-height:150px}
 .btn{display:inline-block;padding:12px 20px;border-radius:6px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--blue);cursor:pointer;font-family:inherit}
 .btn.primary{background:var(--blue);color:#fff}
 .btn.primary:hover{background:var(--blue-d)}
