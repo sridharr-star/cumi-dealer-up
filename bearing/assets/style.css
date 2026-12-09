@@ -151,3 +151,7 @@ table.spec th{background:#eef2f6}
  .facts{grid-template-columns:1fr 1fr}
  form.enq{grid-template-columns:1fr}
 }
+.tc{display:inline-block;background:#e7f1fb;border:1px dashed #6a9fd8;color:#0a4a8f;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;vertical-align:middle}
+.prose{max-width:860px}
+.prose p{margin:0 0 14px;font-size:17px;line-height:1.65}
+.draft-note{background:#e7f1fb;border-left:4px solid #0a4a8f;padding:10px 14px;font-size:14px;margin-top:14px;margin-bottom:0;border-radius:4px}
