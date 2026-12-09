@@ -1,0 +1,81 @@
+// Hero carousel: 12 s crossfade, pause on hover
+(function(){
+  var c=document.querySelector('.carousel'); if(!c) return;
+  var slides=c.querySelectorAll('.slide'), dots=document.querySelectorAll('.dot'), i=0, t, paused=false;
+  function show(n){i=(n+slides.length)%slides.length;
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    dots.forEach(function(d,k){d.classList.toggle('on',k===i)});}
+  function start(){clearInterval(t);t=setInterval(function(){if(!paused)show(i+1)},12000);}
+  dots.forEach(function(d,k){d.addEventListener('click',function(){show(k);start();})});
+  var p=document.querySelector('[data-hero-prev]'), n=document.querySelector('[data-hero-next]');
+  if(p) p.addEventListener('click',function(){show(i-1);start();});
+  if(n) n.addEventListener('click',function(){show(i+1);start();});
+  c.addEventListener('mouseenter',function(){paused=true});
+  c.addEventListener('mouseleave',function(){paused=false});
+  show(0);start();
+})();
+
+// Swipe rows with arrow buttons
+document.querySelectorAll('[data-scroll]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var row=document.getElementById(b.getAttribute('data-scroll'));
+    var dir=b.getAttribute('data-dir')==='prev'?-1:1;
+    row.scrollBy({left:dir*row.clientWidth*0.9,behavior:'smooth'});
+  });
+});
+
+// Testimonials slider
+(function(){
+  var qs=document.querySelectorAll('.quote'); if(!qs.length) return; var i=0;
+  function show(n){i=(n+qs.length)%qs.length; qs.forEach(function(q,k){q.classList.toggle('on',k===i)});
+    var c=document.querySelector('[data-q-count]'); if(c) c.textContent=(i+1)+' / '+qs.length;}
+  document.querySelector('[data-q-prev]').addEventListener('click',function(){show(i-1)});
+  document.querySelector('[data-q-next]').addEventListener('click',function(){show(i+1)});
+  show(0); setInterval(function(){show(i+1)},10000);
+})();
+
+// Product tabs (products.html#face etc.)
+(function(){
+  var ps=document.querySelectorAll('.product'); if(!ps.length) return;
+  function open(id){
+    var found=false;
+    ps.forEach(function(p){var on=p.id==='p-'+id; p.classList.toggle('on',on); if(on) found=true;});
+    if(!found){ps[0].classList.add('on'); id=ps[0].id.slice(2);}
+    document.querySelectorAll('.tabs-bar .chip').forEach(function(c){c.classList.toggle('on',c.getAttribute('href')==='#'+id)});
+    var title=document.querySelector('#p-'+id+' h1'); if(title) document.title=title.textContent+' | CUMI';
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',function(){open(location.hash.slice(1))});
+  open(location.hash.slice(1));
+})();
+
+// Case study box swipe (when a product has more than one)
+document.querySelectorAll('[data-cs-group]').forEach(function(g){
+  var boxes=g.querySelectorAll('.cs-box'), i=0, nav=g.querySelector('.cs-nav');
+  function show(n){i=(n+boxes.length)%boxes.length; boxes.forEach(function(b,k){b.classList.toggle('on',k===i)});
+    if(nav) nav.querySelector('span').textContent=(i+1)+' / '+boxes.length;}
+  if(nav){nav.querySelector('[data-cs-prev]').addEventListener('click',function(){show(i-1)});
+          nav.querySelector('[data-cs-next]').addEventListener('click',function(){show(i+1)});}
+  show(0);
+});
+
+// Case study filters (case-studies.html)
+(function(){
+  var chips=document.querySelectorAll('[data-filter]'); if(!chips.length) return;
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var f=c.getAttribute('data-filter');
+    chips.forEach(function(x){x.classList.toggle('on',x===c)});
+    var shown=0;
+    document.querySelectorAll('[data-app]').forEach(function(card){
+      var ok=f==='all'||card.getAttribute('data-app')===f; card.style.display=ok?'':'none'; if(ok) shown++;});
+    var e=document.getElementById('cs-empty'); if(e) e.style.display=shown?'none':'block';
+  })});
+})();
+
+// Enquiry form: no backend on GitHub Pages
+document.querySelectorAll('form.enq').forEach(function(f){
+  f.addEventListener('submit',function(e){
+    if(f.getAttribute('action')&&f.getAttribute('action')!=='#') return;
+    e.preventDefault(); var m=f.querySelector('.form-msg'); if(m) m.style.display='block';
+  });
+});
