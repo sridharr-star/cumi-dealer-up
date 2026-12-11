@@ -155,3 +155,37 @@ table.spec th{background:#eef2f6}
 .prose{max-width:860px}
 .prose p{margin:0 0 14px;font-size:17px;line-height:1.65}
 .draft-note{background:#e7f1fb;border-left:4px solid #0a4a8f;padding:10px 14px;font-size:14px;margin-top:14px;margin-bottom:0;border-radius:4px}
+/* cumiabrasive.in main menu */
+.cumi-head{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;font-family:Jost,"Segoe UI",Arial,sans-serif}
+.ch-wrap{max-width:1440px;margin:0 auto;padding:10px 32px;display:flex;align-items:center;gap:36px}
+.ch-logo img{width:72px;height:72px;display:block;object-fit:contain}
+.ch-nav{flex:1}
+.ch-menu{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;column-gap:36px;row-gap:6px}
+.ch-menu>li{position:relative}
+.ch-menu>li>a,.dd-btn{font:inherit;font-size:19px;color:#333;text-decoration:none;background:none;border:0;padding:10px 0;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.ch-menu>li>a:hover,.dd-btn:hover{color:#0e76bc}
+.caret{font-size:12px}
+.dd{list-style:none;margin:0;padding:8px 0;position:absolute;left:-14px;top:100%;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 24px rgba(0,0,0,.08);display:none;max-height:70vh;overflow:auto}
+.has-dd:hover .dd,.has-dd:focus-within .dd,.has-dd.open .dd{display:block}
+.dd a{display:block;padding:8px 18px;color:#333;text-decoration:none;font-size:16px}
+.dd a:hover,.dd a[aria-current]{background:#eef5fb;color:#0e76bc}
+.ch-tools{display:flex;align-items:center;gap:30px;color:#333}
+.ch-search{color:#333;display:flex}
+.ch-region{display:flex;align-items:center;gap:8px;font-size:19px}
+.ch-cta{background:#0e76bc;color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:18px 50px;border-radius:3px;white-space:nowrap}
+.ch-cta:hover{background:#0b5f98}
+.ch-burger{display:none;margin-left:auto;font-size:26px;background:none;border:0;cursor:pointer}
+.tabs-bar{position:static}
+@media (max-width:1100px){
+ .ch-wrap{flex-wrap:wrap;gap:12px;padding:8px 16px}
+ .ch-logo img{width:56px;height:56px}
+ .ch-burger{display:block}
+ .ch-nav{display:none;flex-basis:100%;order:3}
+ .cumi-head.open .ch-nav{display:block}
+ .ch-menu{flex-direction:column}
+ .dd{position:static;box-shadow:none;border:0;padding-left:12px}
+ .ch-tools{gap:16px}
+ .ch-region{display:none}
+ .ch-cta{padding:10px 18px;font-size:15px}
+
+}

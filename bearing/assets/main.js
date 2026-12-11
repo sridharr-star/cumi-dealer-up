@@ -64,3 +64,16 @@ document.querySelectorAll('form.enq').forEach(function(f){
     e.preventDefault(); var m=f.querySelector('.form-msg'); if(m) m.style.display='block';
   });
 });
+
+// cumiabrasive.in menu: mobile toggle and tap-to-open dropdowns
+(function(){
+  var h=document.querySelector('.cumi-head'); if(!h) return;
+  var b=h.querySelector('.ch-burger');
+  b.addEventListener('click',function(){var o=h.classList.toggle('open'); b.setAttribute('aria-expanded',o)});
+  h.querySelectorAll('.dd-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){var li=btn.parentNode, o=!li.classList.contains('open');
+      h.querySelectorAll('.has-dd').forEach(function(x){x.classList.remove('open'); x.querySelector('.dd-btn').setAttribute('aria-expanded','false')});
+      if(o){li.classList.add('open'); btn.setAttribute('aria-expanded','true');}});
+  });
+  document.addEventListener('click',function(e){if(!h.contains(e.target)) h.querySelectorAll('.has-dd').forEach(function(x){x.classList.remove('open')})});
+})();
