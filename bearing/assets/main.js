@@ -77,3 +77,41 @@ document.querySelectorAll('form.enq').forEach(function(f){
   });
   document.addEventListener('click',function(e){if(!h.contains(e.target)) h.querySelectorAll('.has-dd').forEach(function(x){x.classList.remove('open')})});
 })();
+
+// Grinding process: choose a step to see its products (each links to the product page)
+(function(){
+  var steps=document.querySelectorAll('.chip.step'); if(!steps.length) return;
+  var title=document.getElementById('step-title'), picks=document.querySelectorAll('.pick');
+  steps.forEach(function(s){s.addEventListener('click',function(){
+    steps.forEach(function(x){x.classList.toggle('on',x===s)});
+    var ps=s.getAttribute('data-prods').split(',');
+    title.textContent=s.getAttribute('data-step')+': Relevant Bearing Products';
+    picks.forEach(function(p){p.hidden=ps.indexOf(p.getAttribute('data-pid'))<0});
+    document.querySelector('.selected').scrollIntoView({behavior:'smooth',block:'nearest'});
+  })});
+})();
+
+// Bearing products: component filter (left panel)
+(function(){
+  var f=document.querySelector('.filter'); if(!f) return;
+  var boxes=f.querySelectorAll('input[type=checkbox]'), cards=document.querySelectorAll('#prod-row .card');
+  function apply(){
+    var sel=[]; boxes.forEach(function(b){if(b.checked) sel.push(b.value)});
+    var all=sel.length===0||sel.indexOf('Bearing')>=0, n=0;
+    cards.forEach(function(c){var comps=c.getAttribute('data-comp').split('|');
+      var ok=all||comps.some(function(x){return sel.indexOf(x)>=0}); c.style.display=ok?'':'none'; if(ok) n++;});
+    document.getElementById('prod-count').textContent='Showing '+n+' of '+cards.length+' products';
+    document.getElementById('prod-empty').style.display=n?'none':'block';
+  }
+  boxes.forEach(function(b){b.addEventListener('change',function(){
+    var kids=b.getAttribute('data-kids');
+    if(kids){kids.split('|').forEach(function(k){if(!k) return; var kb=f.querySelector('input[value="'+k+'"]'); if(kb) kb.checked=b.checked;});}
+    apply();
+  })});
+  f.querySelector('[data-clear]').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false}); apply();});
+})();
+
+// Available variants: show the selected item code
+document.querySelectorAll('input[name=var]').forEach(function(r){r.addEventListener('change',function(){
+  var n=document.getElementById('var-name'); if(n) n.textContent='Item code '+r.getAttribute('data-var');
+})});

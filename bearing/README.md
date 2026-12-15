@@ -1,10 +1,12 @@
 # CUMI Bearing Industry pages (prototype)
 
-Static pages built from the CUMI bearing wireframe, filled with content from the Bearing marketing slides, and set up for SEO.
+Static pages built from the revised CUMI bearing wireframe (Dec 2026), filled with content from the Bearing marketing slides, and set up for SEO.
 
 - `index.html`: Bearing industry landing page (sections 01–12)
 - One page per product: `face-grinding-wheels.html`, `centerless-grinding-wheels.html`, `ir-track-grinding-wheels.html`, `internal-grinding-wheels.html`, `flange-grinding-wheels.html`, `cup-grinding-wheels.html`, `honing-superfinishing-stones.html`, `roller-face-grinding-wheels.html`, `roller-centerless-grinding-wheels.html`
 - `case-studies.html`: Case studies page with filters
+
+Industry page features: secondary menu, grinding-process step picker (each product links to its page), component filter beside Bearing Products, site footer.
 - `sitemap.xml`: planned live URLs on cumiabrasive.in
 - `assets/`: shared CSS and JavaScript
 
