@@ -266,3 +266,4 @@ details.md>div{padding:0 16px 16px}
 .prod-grid .card .ph{min-height:130px}
 @media (max-width:900px){.prod-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.prod-grid{grid-template-columns:1fr}}
+.callout{background:#e8f2fb;border-left:5px solid #0e76bc;color:#0e76bc;font-weight:700;font-size:19px;padding:14px 18px;border-radius:6px;margin:6px 0 20px;max-width:none}
