@@ -262,3 +262,7 @@ details.md>div{padding:0 16px 16px}
  .foot-grid{grid-template-columns:1fr 1fr}
  .kv-grid,.kv-grid.four{grid-template-columns:1fr 1fr}
 }
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prod-grid .card .ph{min-height:130px}
+@media (max-width:900px){.prod-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.prod-grid{grid-template-columns:1fr}}
