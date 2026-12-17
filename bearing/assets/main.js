@@ -122,3 +122,11 @@ document.querySelectorAll('form.enq').forEach(function(f){
 document.querySelectorAll('input[name=var]').forEach(function(r){r.addEventListener('change',function(){
   var n=document.getElementById('var-name'); if(n) n.textContent='Item code '+r.getAttribute('data-var');
 })});
+
+// Filter groups: collapsible (closed by default; opens when the parent is ticked)
+document.querySelectorAll('.f-group').forEach(function(g){
+  var t=g.querySelector('.f-tog'), k=g.querySelector('.f-kids'); if(!t||!k) return;
+  function set(open){k.hidden=!open; t.setAttribute('aria-expanded',open); t.setAttribute('aria-label',open?'Hide options':'Show options');}
+  t.addEventListener('click',function(){set(k.hidden)});
+  var p=g.querySelector('.f-parent input'); if(p) p.addEventListener('change',function(){if(p.checked) set(true)});
+});

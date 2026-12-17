@@ -278,3 +278,7 @@ details.md>div{padding:0 16px 16px}
 .calc{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
 .cat-box{border:1px solid var(--line);border-radius:10px;padding:18px;background:#f6f8fb}
 @media (max-width:900px){.calc{grid-template-columns:1fr}.slide .claim{left:12px;right:12px;bottom:12px}.slide .claim b{font-size:20px}}
+.f-row{display:flex;align-items:center;justify-content:space-between}
+.f-tog{background:none;border:0;cursor:pointer;font-size:14px;color:var(--mute);padding:4px 6px;transition:transform .15s}
+.f-tog[aria-expanded=true]{transform:rotate(90deg);color:#0e76bc}
+.f-kids[hidden]{display:none}
