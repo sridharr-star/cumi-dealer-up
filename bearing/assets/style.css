@@ -282,3 +282,6 @@ details.md>div{padding:0 16px 16px}
 .f-tog{background:none;border:0;cursor:pointer;font-size:14px;color:var(--mute);padding:4px 6px;transition:transform .15s}
 .f-tog[aria-expanded=true]{transform:rotate(90deg);color:#0e76bc}
 .f-kids[hidden]{display:none}
+.secno{display:inline-block;background:#1d2228;color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:4px;margin-bottom:10px}
+.foot-no{grid-column:1/-1;background:#555}
+.split>.secno,.calc>.secno,.cta-grid>.secno,.p-grid>.secno{grid-column:1/-1;justify-self:start}
