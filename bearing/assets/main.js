@@ -5,7 +5,7 @@
   function show(n){i=(n+slides.length)%slides.length;
     slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
     dots.forEach(function(d,k){d.classList.toggle('on',k===i)});}
-  function start(){clearInterval(t);t=setInterval(function(){if(!paused)show(i+1)},12000);}
+  function start(){clearInterval(t);t=setInterval(function(){if(!paused)show(i+1)},5000);}
   dots.forEach(function(d,k){d.addEventListener('click',function(){show(k);start();})});
   var p=document.querySelector('[data-hero-prev]'), n=document.querySelector('[data-hero-next]');
   if(p) p.addEventListener('click',function(){show(i-1);start();});
@@ -91,21 +91,28 @@ document.querySelectorAll('form.enq').forEach(function(f){
   })});
 })();
 
-// Bearing products: component filter (left panel)
+// Bearing products: filter by grinding process step or by component (left panel)
 (function(){
   var f=document.querySelector('.filter'); if(!f) return;
   var boxes=f.querySelectorAll('input[type=checkbox]'), cards=document.querySelectorAll('#prod-row .card');
   function apply(){
-    var sel=[]; boxes.forEach(function(b){if(b.checked) sel.push(b.value)});
-    var all=sel.length===0||sel.indexOf('Bearing')>=0, n=0;
-    cards.forEach(function(c){var comps=c.getAttribute('data-comp').split('|');
-      var ok=all||comps.some(function(x){return sel.indexOf(x)>=0}); c.style.display=ok?'':'none'; if(ok) n++;});
+    var prods=[], comps=[], any=false, all=false;
+    boxes.forEach(function(b){ if(!b.checked) return; any=true; var v=b.value;
+      if(v.indexOf('step:')===0){ (b.getAttribute('data-prods')||'').split(',').forEach(function(p){prods.push(p)}); }
+      else if(v.indexOf('part:')===0){ }
+      else if(v==='Bearing'){ all=true; }
+      else { comps.push(v); } });
+    var n=0;
+    cards.forEach(function(c){
+      var ok=!any||all||prods.indexOf(c.getAttribute('data-pid'))>=0||c.getAttribute('data-comp').split('|').some(function(x){return comps.indexOf(x)>=0});
+      c.style.display=ok?'':'none'; if(ok) n++; });
     document.getElementById('prod-count').textContent='Showing '+n+' of '+cards.length+' products';
     document.getElementById('prod-empty').style.display=n?'none':'block';
   }
   boxes.forEach(function(b){b.addEventListener('change',function(){
     var kids=b.getAttribute('data-kids');
-    if(kids){kids.split('|').forEach(function(k){if(!k) return; var kb=f.querySelector('input[value="'+k+'"]'); if(kb) kb.checked=b.checked;});}
+    if(kids){kids.split('|').forEach(function(k){ if(!k) return;
+      boxes.forEach(function(x){ if(x.value===k) x.checked=b.checked; }); });}
     apply();
   })});
   f.querySelector('[data-clear]').addEventListener('click',function(){boxes.forEach(function(b){b.checked=false}); apply();});

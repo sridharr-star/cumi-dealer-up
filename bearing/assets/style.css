@@ -267,3 +267,14 @@ details.md>div{padding:0 16px 16px}
 @media (max-width:900px){.prod-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.prod-grid{grid-template-columns:1fr}}
 .callout{background:#e8f2fb;border-left:5px solid #0e76bc;color:#0e76bc;font-weight:700;font-size:19px;padding:14px 18px;border-radius:6px;margin:6px 0 20px;max-width:none}
+/* Dec 17: hero claims, process filter, calculator, catalogue */
+.slide .claim{position:absolute;left:24px;bottom:24px;max-width:520px;background:rgba(14,76,138,.92);color:#fff;border-radius:8px;padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+.slide .claim b{font-size:26px;line-height:1.15}
+.slide .claim span{font-size:14px;opacity:.9}
+.slide .claim a{color:#cfe6ff;font-size:14px;font-weight:700}
+.f-sec{font-size:11px;letter-spacing:.08em;font-weight:800;color:var(--mute);margin:10px 0 2px;padding-top:8px;border-top:1px solid var(--line)}
+.f-sec:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.stepno{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#e8f2fb;color:#0e76bc;font-size:11px;font-weight:800;align-items:center;justify-content:center}
+.calc{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+.cat-box{border:1px solid var(--line);border-radius:10px;padding:18px;background:#f6f8fb}
+@media (max-width:900px){.calc{grid-template-columns:1fr}.slide .claim{left:12px;right:12px;bottom:12px}.slide .claim b{font-size:20px}}
